@@ -3,6 +3,10 @@
 ## Objective
 Simulate authentication monitoring by generating Windows Security events and analyzing them like a SOC Analyst.
 
+## Quick Links
+- Findings / analysis write-up: [`notes/findings.md`](notes/findings.md)
+- Evidence screenshots: [`screenshots/`](screenshots/)
+
 ## Environment
 - VirtualBox Windows 10 VM (4GB RAM / 2 CPU / 35GB Disk)
 - Advanced Audit Policy enabled
@@ -12,13 +16,13 @@ Simulate authentication monitoring by generating Windows Security events and ana
 - **4624** Successful logons
 - **4720** New user created
 
-## Highlights
-- Identified repeated authentication failures consistent with brute-force behavior
-- Verified successful authentication after failures
-- Detected new local account creation (potential persistence technique)
+## Detection Summary (SOC-style)
+- Multiple Event ID **4625** failed logon attempts consistent with password guessing or brute-force behavior
+- Event ID **4624** successful authentication following repeated failures (potential compromise indicator)
+- Event ID **4720** creation of a new local user account (possible persistence technique)
 
 ## Screenshots
-See `/screenshots`
+Visual evidence of the lab setup, event generation, and detections are available in the screenshots folder.
 
 ## Notes
-Detailed findings and recommended mitigations are in `/notes/findings.md`
+Detailed analysis, findings, and mitigation recommendations are documented in notes/findings.md.
